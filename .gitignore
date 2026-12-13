@@ -1,0 +1,23 @@
+# Terraform state & cache
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+
+# Variable & environment files (exclude examples)
+*.tfvars
+!*.tfvars.example
+.env
+.env.*
+
+# DR drill generated reports & logs
+*-drill-report-*.json
+*-drill-report-*.md
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+primary_location   = "eastus2"
+secondary_location = "centralus"
+environment_prefix = "ent"
+vmss_sku           = "Standard_D2s_v5"
+vmss_instances     = 3
+vm_admin_username  = "azureuser"
+
+# Supply sensitive values via environment variables:
+# export TF_VAR_vm_ssh_public_key="$(cat ~/.ssh/id_ed25519.pub)"
+# export TF_VAR_sql_admin_password="<replace-with-strong-password>"
+
+tags = {
+  Architecture = "HA-BCDR"
+  Criticality  = "Tier-1-MissionCritical"
+  ManagedBy    = "Terraform"
+  Owner        = "SRE-Platform"
+}

@@ -1,0 +1,20 @@
+// 1. Audit Azure Backup Job Failures & Warnings (Last 7 Days)
+AddonAzureBackupJobs
+| where TimeGenerated > ago(7d)
+| where JobStatus != "Completed"
+| project TimeGenerated, BackupItemUniqueId, JobOperation, JobStatus, JobFailureCode, DurationInSecs
+| order by TimeGenerated desc
+
+// 2. ASR Replication Health & RPO Threshold Alerts
+AzureDiagnostics
+| where Category == "AzureSiteRecoveryReplicationStats"
+| where TimeGenerated > ago(24h)
+| summarize MaxRpoSeconds = max(ReplicationLatencyInSec_d), AvgThroughputMbps = avg(DataTransferRateInMBps_d) by bin(TimeGenerated, 15m), ProtectedItemName_s
+| where MaxRpoSeconds > 900
+
+// 3. ASR Failover & Test Failover Audit Trail
+AzureActivity
+| where OperationNameValue has "Microsoft.RecoveryServices/vaults/replicationFabrics"
+| where OperationNameValue has_any ("testFailover", "failover", "commit", "reprotect")
+| project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue, ResourceGroup
+| order by TimeGenerated desc
